@@ -441,7 +441,7 @@ module.exports = grammar({
     )),
 
     interpolation: $ => seq(
-      token.immediate('%('),
+      '%(',
       $._expression,
       ')',
     ),
