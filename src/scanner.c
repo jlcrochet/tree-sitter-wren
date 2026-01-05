@@ -48,7 +48,6 @@ bool tree_sitter_wren_external_scanner_scan(void *payload, TSLexer *lexer, const
         return true;
     }
 
-    // If we're not looking for any of these tokens, exit
     if (!valid_symbols[BLOCK_COMMENT] && !valid_symbols[LINE_COMMENT] && !valid_symbols[SLASH]) {
         return false;
     }
@@ -78,7 +77,6 @@ bool tree_sitter_wren_external_scanner_scan(void *payload, TSLexer *lexer, const
 
     // Block comment /*
     if (lexer->lookahead == '*') {
-        // Only match if BLOCK_COMMENT is valid
         if (!valid_symbols[BLOCK_COMMENT]) {
             // Block comment not valid here, but we've consumed /.
             // Check if SLASH is valid
@@ -122,7 +120,6 @@ bool tree_sitter_wren_external_scanner_scan(void *payload, TSLexer *lexer, const
 
     // Line comment //
     if (lexer->lookahead == '/') {
-        // Only match if LINE_COMMENT is valid
         if (!valid_symbols[LINE_COMMENT]) {
             if (valid_symbols[SLASH]) {
                 lexer->result_symbol = SLASH;
@@ -148,6 +145,5 @@ bool tree_sitter_wren_external_scanner_scan(void *payload, TSLexer *lexer, const
         return true;
     }
 
-    // Nothing matched, but we've consumed /. This is a problem.
     return false;
 }
