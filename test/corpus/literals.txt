@@ -1,0 +1,120 @@
+================================================================================
+Numbers
+================================================================================
+
+123
+45.67
+0xFF
+1e10
+3.14e-2
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (expression_statement (number))
+  (expression_statement (number))
+  (expression_statement (number))
+  (expression_statement (number))
+  (expression_statement (number)))
+
+================================================================================
+Strings
+================================================================================
+
+"hello"
+"with escape \n\t"
+"interpolation %(1 + 2)"
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (expression_statement
+    (string
+      (string_content)))
+  (expression_statement
+    (string
+      (string_content)
+      (escape_sequence)
+      (escape_sequence)))
+  (expression_statement
+    (string
+      (string_content)
+      (interpolation
+        (binary_expression
+          (number)
+          (number))))))
+
+================================================================================
+Raw strings
+================================================================================
+
+"""
+multi
+line
+"""
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (expression_statement
+    (string
+      (raw_string
+        (raw_string_content)))))
+
+================================================================================
+Booleans and null
+================================================================================
+
+true
+false
+null
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (expression_statement (boolean))
+  (expression_statement (boolean))
+  (expression_statement (null)))
+
+================================================================================
+Lists
+================================================================================
+
+[]
+[1, 2, 3]
+[1, 2, 3,]
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (expression_statement (list))
+  (expression_statement
+    (list
+      (number)
+      (number)
+      (number)))
+  (expression_statement
+    (list
+      (number)
+      (number)
+      (number))))
+
+================================================================================
+Maps
+================================================================================
+
+{}
+{"a": 1, "b": 2}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (expression_statement (map))
+  (expression_statement
+    (map
+      (map_entry
+        key: (string (string_content))
+        value: (number))
+      (map_entry
+        key: (string (string_content))
+        value: (number)))))

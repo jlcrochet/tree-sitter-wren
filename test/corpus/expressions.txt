@@ -1,0 +1,221 @@
+================================================================================
+Identifiers and fields
+================================================================================
+
+foo
+_field
+__staticField
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (expression_statement (identifier))
+  (expression_statement (field))
+  (expression_statement (static_field)))
+
+================================================================================
+Binary expressions
+================================================================================
+
+1 + 2
+a - b * c
+x == y && z != w
+a | b ^ c & d
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (expression_statement
+    (binary_expression (number) (number)))
+  (expression_statement
+    (binary_expression
+      (identifier)
+      (binary_expression (identifier) (identifier))))
+  (expression_statement
+    (binary_expression
+      (binary_expression (identifier) (identifier))
+      (binary_expression (identifier) (identifier))))
+  (expression_statement
+    (binary_expression
+      (identifier)
+      (binary_expression
+        (identifier)
+        (binary_expression (identifier) (identifier))))))
+
+================================================================================
+Unary expressions
+================================================================================
+
+-x
+!valid
+~bits
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (expression_statement
+    (unary_expression argument: (identifier)))
+  (expression_statement
+    (unary_expression argument: (identifier)))
+  (expression_statement
+    (unary_expression argument: (identifier))))
+
+================================================================================
+Conditional expression
+================================================================================
+
+a ? b : c
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (expression_statement
+    (conditional_expression
+      condition: (identifier)
+      consequence: (identifier)
+      alternative: (identifier))))
+
+================================================================================
+Assignment
+================================================================================
+
+x = 1
+_field = value
+obj.prop = value
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (expression_statement
+    (assignment_expression
+      left: (identifier)
+      right: (number)))
+  (expression_statement
+    (assignment_expression
+      left: (field)
+      right: (identifier)))
+  (expression_statement
+    (assignment_expression
+      left: (member_expression
+        object: (identifier)
+        property: (identifier))
+      right: (identifier))))
+
+================================================================================
+Call expressions
+================================================================================
+
+foo()
+bar(1, 2)
+obj.method()
+list.map {|x| x * 2 }
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      arguments: (arguments)))
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      arguments: (arguments (number) (number))))
+  (expression_statement
+    (call_expression
+      function: (member_expression
+        object: (identifier)
+        property: (identifier))
+      arguments: (arguments)))
+  (expression_statement
+    (call_expression
+      function: (member_expression
+        object: (identifier)
+        property: (identifier))
+      block: (block_argument
+        (identifier)
+        (expression_statement
+          (binary_expression (identifier) (number)))))))
+
+================================================================================
+Subscript expressions
+================================================================================
+
+list[0]
+map["key"]
+matrix[i, j]
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (expression_statement
+    (subscript_expression
+      object: (identifier)
+      (number)))
+  (expression_statement
+    (subscript_expression
+      object: (identifier)
+      (string (string_content))))
+  (expression_statement
+    (subscript_expression
+      object: (identifier)
+      (identifier)
+      (identifier))))
+
+================================================================================
+Range expressions
+================================================================================
+
+1..10
+0...n
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (expression_statement
+    (binary_expression (number) (number)))
+  (expression_statement
+    (binary_expression (number) (identifier))))
+
+================================================================================
+Is expression
+================================================================================
+
+value is String
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (expression_statement
+    (binary_expression (identifier) (identifier))))
+
+================================================================================
+Super expressions
+================================================================================
+
+super
+super.method()
+super(arg)
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (expression_statement (super_expression))
+  (expression_statement
+    (super_expression
+      (identifier)
+      (arguments)))
+  (expression_statement
+    (super_expression
+      (arguments (identifier)))))
+
+================================================================================
+This
+================================================================================
+
+this
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (expression_statement (this)))
